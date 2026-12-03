@@ -6,7 +6,6 @@ plugins {
   id 'com.github.hierynomus.license' version '0.16.1'
   id 'io.github.ben-manes.versions' version '0.61.0'
   id 'se.patrikerdes.use-latest-versions' version '0.2.19'
-  id 'org.sonatype.gradle.plugins.scan' version '4.1.2-01' // update to the latest version for testing
 }
 
 apply from: 'gradle/integration-test.gradle'
@@ -301,12 +300,13 @@ if (project.hasProperty('isReleaseJob')) {
   }
 }
 
-// To evaluate against your local IQ instance run (update the credentials if needed):
-// ./gradlew nexusIQScan
-nexusIQScan {
-  username = 'admin'
-  password = 'admin123'
-  serverUrl = 'http://localhost:8070'
-  applicationId = 'scan-gradle-plugin'
-  stage = 'build'
-}
+// To self-scan against a local IQ instance, TEMPORARILY (do not commit) add
+//   id 'org.sonatype.gradle.plugins.scan' version '<latest>'
+// to the plugins {} block and the following, then run ./gradlew nexusIQScan:
+//   nexusIQScan {
+//     username = 'admin'; password = 'admin123'; serverUrl = 'http://localhost:8070'
+//     applicationId = 'scan-gradle-plugin'; stage = 'build'
+//   }
+// Keeping the scan plugin on the build classpath breaks jreleaserFullRelease: the plugin
+// bundles org.eclipse.jgit, which clashes with the jgit used by JReleaser
+// (SecurityException: signer information does not match / "Could not determine git HEAD").
