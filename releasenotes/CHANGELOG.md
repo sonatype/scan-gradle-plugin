@@ -7,6 +7,9 @@
 -->
 # Changelog
 
+## Version 4.2.0 (December 03, 2026)
+* Grouped vulnerabilities by component in console output
+
 ## Version 4.1.2 (November 06, 2026)
 * Added support for Gradle 9.8
 
