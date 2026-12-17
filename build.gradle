@@ -74,7 +74,7 @@ allprojects {
 }
 
 ext {
-  insightScannerVersion='3.1.0-SNAPSHOT'
+  insightScannerVersion='3.1.0-01'
 }
 
 dependencies {
@@ -85,7 +85,7 @@ dependencies {
   implementation "com.sonatype.insight.scan:insight-scanner-model:$insightScannerVersion"
   implementation "com.sonatype.insight.scan:insight-module-model:$insightScannerVersion"
   implementation 'org.sonatype.ossindex:ossindex-service-client:1.8.2'
-  implementation 'ch.qos.logback:logback-classic:1.6.5'
+  implementation 'ch.qos.logback:logback-classic:1.6.6'
   implementation 'commons-io:commons-io:2.16.1'
 
   // Align all jackson artifacts (transitive via insight-brain-client) on a version without CVE-2026-110879
