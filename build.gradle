@@ -140,6 +140,9 @@ dependencies {
     implementation('org.bouncycastle:bcpkix-jdk18on:1.87') {
       because('Pinning version to avoid policy violations in 1.86 (transitive)')
     }
+    implementation('org.bouncycastle:bcpg-jdk18on:1.87') {
+      because('Pinning version to avoid policy violations in 1.86 (transitive)')
+    }
   }
 
   testImplementation gradleTestKit()
