@@ -73,7 +73,7 @@ allprojects {
 }
 
 ext {
-  insightScannerVersion='3.0.81-01'
+  insightScannerVersion='3.1.0-01'
 }
 
 dependencies {
@@ -88,7 +88,7 @@ dependencies {
   implementation 'commons-io:commons-io:2.16.1'
 
   // Align all jackson artifacts (transitive via insight-brain-client) on a version without CVE-2026-110879
-  implementation platform('com.fasterxml.jackson:jackson-bom:2.22.4')
+  implementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
 
   // Transitive dependency pinning
   constraints {
@@ -125,8 +125,17 @@ dependencies {
     implementation('com.google.guava:guava:33.8.0-jre') {
       because('Pinning version to avoid CVE-2026-102554 and CVE-2026-118042 (transitive via jib-core, insight-common-model, ossindex-service-client and others)')
     }
-    implementation('com.github.luben:zstd-jni:1.5.7-25') {
-      because('Pinning version to avoid sonatype-2026-010031, sonatype-2026-010032 and sonatype-2026-010033 (transitive via insight-scanner-archive)')
+    implementation('org.jruby.jcodings:jcodings:1.0.65') {
+      because('Pinning version to avoid policy violation in 1.0.58 (transitive)')
+    }
+    implementation('org.bouncycastle:bcprov-jdk18on:1.87') {
+      because('Pinning version to avoid policy violations in 1.86 (transitive)')
+    }
+    implementation('org.bouncycastle:bcpkix-jdk18on:1.87') {
+      because('Pinning version to avoid policy violations in 1.86 (transitive)')
+    }
+    implementation('org.bouncycastle:bcpg-jdk18on:1.87') {
+      because('Pinning version to avoid policy violations in 1.86 (transitive)')
     }
   }
 
