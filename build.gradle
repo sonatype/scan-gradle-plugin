@@ -60,6 +60,7 @@ jar {
 
 allprojects {
   repositories {
+    mavenLocal() // TODO INT-11317: remove once the TrueZIP-free insight-scanner is released
     maven {
       name = 'sonatype.repo.sonatype.app'
       url = 'https://sonatype.repo.sonatype.app/repository/maven-private'
@@ -73,7 +74,7 @@ allprojects {
 }
 
 ext {
-  insightScannerVersion='3.1.0-01'
+  insightScannerVersion='3.1.0-SNAPSHOT'
 }
 
 dependencies {
